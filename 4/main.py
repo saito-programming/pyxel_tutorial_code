@@ -1,7 +1,8 @@
 import pyxel
 
-SCREEN_SIZE_W = 160
-SCREEN_SIZE_H = 120
+# 1タイル8px × 8タイル × 2 = 128px（タイルマップエディタの基準サイズに合わせた画面寸法）
+SCREEN_SIZE_W = 8 * 8 * 2
+SCREEN_SIZE_H = 8 * 8 * 2
 
 
 class GameController:
