@@ -59,7 +59,7 @@ class GameController:
         Returns:
             None
         """
-        pyxel.cls(0)
+        pyxel.cls(0) # 画面クリア
         pyxel.bltm(
             0,  # x: 画面上の描画開始X座標（ピクセル単位）
             0,  # y: 画面上の描画開始Y座標（ピクセル単位）
