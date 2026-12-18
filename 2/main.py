@@ -1,5 +1,8 @@
 import pyxel
 
+SCREEN_SIZE_W = 64
+SCREEN_SIZE_H = 48
+
 
 class GameController:
     """Pyxelを使ったゲームの初期化およびメインループを制御するコントローラークラス。
@@ -7,23 +10,18 @@ class GameController:
     Attributes:
         sprite_w (int): スプライトの描画・切り出し幅（ピクセル単位）。
         sprite_h (int): スプライトの描画・切り出し高さ（ピクセル単位）。
-        sprite_x (int): スプライトの現在のX座標。
-        sprite_y (int): スプライトの現在のY座標。
-        screen_w (int): ゲーム画面の幅（ピクセル単位）。
-        screen_h (int): ゲーム画面の高さ（ピクセル単位）。
+        sprite_x (int): スプライトの現在のX座標（ピクセル単位）。
+        sprite_y (int): スプライトの現在のY座標（ピクセル単位）。
     """
 
     def __init__(self) -> None:
-        """スプライトや画面サイズの初期設定を行い、Pyxelの初期化・リソース読み込み・メインループ開始を実行する。"""
+        """スプライトの初期設定を行い、Pyxelの初期化・リソース読み込み・メインループ開始を実行する。"""
         self.sprite_w = 8
         self.sprite_h = 8
         self.sprite_x = 28
         self.sprite_y = 20
 
-        self.screen_w = 64
-        self.screen_h = 48
-
-        pyxel.init(self.screen_w, self.screen_h, title="Hello Pyxel")
+        pyxel.init(SCREEN_SIZE_W, SCREEN_SIZE_H, title="Hello Pyxel")
         pyxel.load("main.pyxres")
         pyxel.run(self.update, self.draw)
 
