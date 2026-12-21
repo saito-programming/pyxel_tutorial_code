@@ -20,12 +20,8 @@ class GameController:
         self.sprite_y = 10
 
         self.camera = Camera(
-            x=0,
-            y=0,
-            width=SCREEN_SIZE_W,
-            height=SCREEN_SIZE_H,
-            world_width=WORLD_SIZE_W,
-            world_height=WORLD_SIZE_H,
+            screen_size=(SCREEN_SIZE_W, SCREEN_SIZE_H),
+            world_size=(WORLD_SIZE_W, WORLD_SIZE_H),
         )
 
         pyxel.init(SCREEN_SIZE_W, SCREEN_SIZE_H, title="Hello Pyxel")
@@ -62,7 +58,7 @@ class GameController:
             0,
         )
 
-        screen_x, screen_y = self.camera.world_to_screen(self.sprite_x, self.sprite_y)
+        screen_x, screen_y = self.camera.world_to_screen((self.sprite_x, self.sprite_y))
         pyxel.blt(
             screen_x,
             screen_y,
