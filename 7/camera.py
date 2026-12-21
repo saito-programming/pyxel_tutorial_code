@@ -1,14 +1,15 @@
-from dataclasses import dataclass, field
-
-
-@dataclass
 class Camera:
     """ワールド境界内でスクロールを制御するカメラオブジェクト。"""
 
-    screen_size: tuple[int, int]
-    world_size: tuple[int, int]
-    x: int = field(default=0, init=False)
-    y: int = field(default=0, init=False)
+    def __init__(
+        self,
+        screen_size: tuple[int, int],
+        world_size: tuple[int, int],
+    ) -> None:
+        self.screen_size = screen_size
+        self.world_size = world_size
+        self.x = 0
+        self.y = 0
 
     @property
     def width(self) -> int:
