@@ -40,6 +40,5 @@ class Camera:
         self.x = max(0, min(raw_x, max_x))
         self.y = max(0, min(raw_y, max_y))
 
-    def world_to_screen(self, world_x: int, world_y: int) -> tuple[int, int]:
-        """ワールド座標をカメラ基準の画面座標へ変換する。"""
-        return world_x - self.x, world_y - self.y
+    def world_to_screen(self, pos: tuple[int, int]) -> tuple[int, int]:
+        return pos[0] - self.x, pos[1] - self.y
