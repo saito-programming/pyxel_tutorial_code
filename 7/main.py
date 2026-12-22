@@ -11,9 +11,27 @@ WORLD_SIZE_H = 8 * 8 * 3
 
 
 class GameController:
-    """Pyxelを用いたゲームの初期化、リソース読み込み、およびメインループを制御するコントローラークラス。"""
+    """Pyxelを用いたゲームの初期化、リソース読み込み、およびメインループを制御するコントローラークラス。
+
+    `Camera` インスタンスを使ってワールド境界内のスクロールと座標変換を管理し、
+    スプライトの移動に追従させて描画する。
+
+    Attributes:
+        sprite_w: 操作対象スプライトの幅（ピクセル単位）。
+        sprite_h: 操作対象スプライトの高さ（ピクセル単位）。
+        sprite_x: ワールド座標系におけるスプライトの現在X座標（左上が原点）。
+        sprite_y: ワールド座標系におけるスプライトの現在Y座標（左上が原点）。
+        camera: タイルマップの切り出し位置と座標変換を担うカメラオブジェクト。
+    """
 
     def __init__(self) -> None:
+        """スプライト初期値とカメラを生成し、Pyxelの初期化からメインループ開始まで行う。
+
+        `main.pyxres` を読み込んだ後、`pyxel.run()` で更新・描画ループへ遷移する。
+
+        Returns:
+            None
+        """
         self.sprite_w = 8
         self.sprite_h = 8
         self.sprite_x = 10
@@ -29,6 +47,15 @@ class GameController:
         pyxel.run(self.update, self.draw)
 
     def update(self) -> None:
+        """毎フレーム呼ばれる更新処理。
+
+        十字キー入力に応じてワールド座標系でのスプライト位置を1pxずつ更新し、
+        ワールド範囲（0〜WORLD_SIZE_W/H）内に制限する。その後、スプライト中心が
+        画面中央に来るようカメラ位置を更新する。
+
+        Returns:
+            None
+        """
         if pyxel.btn(pyxel.KEY_LEFT) and self.sprite_x > 0:
             self.sprite_x -= 1
         if pyxel.btn(pyxel.KEY_RIGHT) and self.sprite_x < WORLD_SIZE_W - self.sprite_w:
@@ -46,6 +73,15 @@ class GameController:
         )
 
     def draw(self) -> None:
+        """毎フレーム呼ばれる描画処理。
+
+        画面クリア後、カメラの現在位置と画面サイズを基準にタイルマップ0を描画し、
+        その上に `Camera.world_to_screen()` で変換した画面座標へイメージバンク0の
+        `(16, 0, sprite_w, sprite_h)` を描画する（カラー0を透過）。
+
+        Returns:
+            None
+        """
         pyxel.cls(0)
         pyxel.bltm(
             0,
